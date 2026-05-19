@@ -1,0 +1,16 @@
+[Unit]
+Description=Telegram Bot Service
+After=network.target
+
+[Service]
+Type=simple
+User=YOUR_USERNAME
+WorkingDirectory=/path/to/telegram-bot-tutorial
+ExecStart=/usr/bin/python3 /path/to/telegram-bot-tutorial/run.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/path/to/telegram-bot-tutorial/logs/bot.log
+StandardError=append:/path/to/telegram-bot-tutorial/logs/bot.log
+
+[Install]
+WantedBy=multi-user.target
